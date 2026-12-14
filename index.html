@@ -1673,7 +1673,7 @@
           </span>
           <div class="info-copy">
             <strong>Medios de pago</strong>
-            <p>Pago en efectivo o por transferencia.</p>
+            <p>Pago en efectivo o transferencia.</p>
           </div>
         </div>
       </div>
@@ -1757,7 +1757,7 @@
           </span>
           <div class="info-copy">
             <strong>Medios de pago</strong>
-            <p>Pago en efectivo o por transferencia.</p>
+            <p>Pago en efectivo o transferencia.</p>
           </div>
         </div>
       </div>
@@ -1852,7 +1852,7 @@
     }
 
     function buildProductWaLink(prod, variant) {
-      const msg = `¡Hola Mateo! Estuve viendo el catálogo de Patitas Store 🐾 y quería consultar si tenías disponibilidad de: *${prod.marca} ${prod.nombre} (${variant.peso}) — ${formatARS(variant.precio)}*.`;
+      const msg = `¡Hola Mateo! Estuve viendo el catálogo de Patitas Store 🐾 y quería consultar si tenías disponibilidad de: ${prod.marca} ${prod.nombre} (${variant.peso}) — ${formatARS(variant.precio)}.`;
       return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
     }
 
@@ -2474,14 +2474,14 @@
       }
       const single = isSingleCartProduct();
       const intro = single
-        ? "¡Hola Mateo! Estuve viendo Patitas Store 🐾 y quería consultar por este producto:"
-        : "¡Hola Mateo! Estuve armando un carrito en Patitas Store 🐾 y quería consultar por estos productos:";
-      const lines = cartItems.map((item, idx) => {
+        ? "¡Hola Mateo! Estuve viendo el catálogo de Patitas Store 🐾 y quería consultar por este producto:"
+        : "¡Hola Mateo! Estuve viendo el catálogo de Patitas Store 🐾 y quería consultar por estos productos:";
+      const lines = cartItems.map(item => {
         const subtotal = Number(item.precio) * Number(item.qty);
-        return `${idx + 1}. *${item.marca} ${item.nombre}* (${item.peso}) x${item.qty} — ${formatARS(subtotal)}`;
+        return `• ${item.marca} ${item.nombre} (${item.peso}) x${item.qty} — ${formatARS(subtotal)}`;
       });
       const total = formatARS(getCartTotalARS());
-      const msg = `${intro}\n\n${lines.join("\n")}\n\n*Total:* ${total}`;
+      const msg = `${intro}\n\n${lines.join("\n")}\n\nTotal: ${total}`;
       return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
     }
 
